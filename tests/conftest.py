@@ -1,25 +1,26 @@
 import pytest
+
 from src.category import Category
 from src.product import Product
 
 
 @pytest.fixture
-def first_product():
+def first_product() -> Product:
     """Фикстура для инициализации объектов Product"""
 
-    return Product("Стул",
-                   "Мебель для кухни",
-                   3500,
-                   3)
+    return Product("Стул", "Мебель для кухни", 3500, 3)
+
 
 @pytest.fixture
-def first_category():
+def first_category() -> Category:
     """Фикстура для инициализации объектов Category"""
 
-    return Category("Мебель", "Мебель для кухни, рабочих офисов", [
-        Product("Стул","Мебель для кухни",3500,3),
-        Product("Стол","Мебель для кухни",7000,5)
-    ])
+    return Category(
+        "Мебель",
+        "Мебель для кухни, рабочих офисов",
+        [Product("Стул", "Мебель для кухни", 3500, 3), Product("Стол", "Мебель для кухни", 7000, 5)],
+    )
+
 
 @pytest.fixture
 def make_data() -> dict:

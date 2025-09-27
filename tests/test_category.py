@@ -1,4 +1,7 @@
-def test_category_init(first_category):
+from src.category import Category
+
+
+def test_category_init(first_category: Category) -> None:
     """Тест функции инициализации объекта Category"""
 
     assert first_category.name == "Мебель"
