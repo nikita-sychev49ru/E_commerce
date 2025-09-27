@@ -7,7 +7,7 @@ from src.product import Product
 
 
 def read_data(file_path: str | None = None) -> Any:
-    """Вспомогательная функция, которая считывает данные для создания объектов из JSON-файла"""
+    """Вспомогательная функция, считывающая данные для создания объектов из JSON-файла"""
     if not file_path:
         dir_path = os.path.dirname(os.path.abspath(__file__))
         file_path = os.path.join(dir_path, "..", "data", "products.json")
