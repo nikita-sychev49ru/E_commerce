@@ -1,6 +1,3 @@
-from numpy.ma.core import append
-
-
 class Product:
     """Класс для создания товаров"""
 

@@ -6,7 +6,6 @@ from unittest.mock import mock_open, patch
 import pytest
 
 from src.category import Category
-from src.product import Product
 from src.utils import created_objects, read_data
 
 

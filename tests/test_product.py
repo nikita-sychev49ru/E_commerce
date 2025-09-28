@@ -1,4 +1,5 @@
 import pytest
+
 from src.product import Product
 
 
@@ -9,6 +10,7 @@ def test_product_init(first_product: Product) -> None:
     assert first_product.description == "Мебель для кухни"
     assert first_product.price == 3500
     assert first_product.quantity == 3
+
 
 def test_product_new_product(new_product_data: dict) -> None:
     """Тест для метода создания нового экзмепляра класса Product из данных словаря"""

@@ -9,7 +9,6 @@ def test_category_init(first_category: Category) -> None:
     assert first_category.description == "Мебель для кухни, рабочих офисов"
     assert first_category.products == "Стул, 3500 руб. Остаток: 3 шт.\nСтол, 7000 руб. Остаток: 5 шт.\n"
 
-
     # Подсчет количества категорий и товаров
     assert first_category.category_count == 1
     assert first_category.product_count == 2

@@ -23,7 +23,6 @@ class Category:
         self.__products.append(new_product)
         Category.product_count += 1
 
-
     @property
     def products(self) -> str:
         """Геттер, который выводит список товаров в формате строки"""
@@ -32,7 +31,6 @@ class Category:
         for product in self.__products:
             products_str += f"{product.name}, {product.price} руб. Остаток: {product.quantity} шт.\n"
         return products_str
-
 
 
 # if __name__ == "__main__":
