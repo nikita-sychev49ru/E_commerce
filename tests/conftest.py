@@ -48,3 +48,10 @@ def make_data2() -> dict:
             {"name": "Polaris", "description": "Лучшая цена", "price": 5999.99, "quantity": 3},
         ],
     }
+
+
+@pytest.fixture
+def new_product_data() -> dict:
+    """Фикстура-словарь для тестов с новым продуктом"""
+
+    return {"name": "Стулик", "description": "Детская мебель", "price": 200, "quantity": 1}
