@@ -1,5 +1,6 @@
 from typing import Any
 
+
 class Product:
     """Класс для создания товаров"""
 
@@ -41,7 +42,7 @@ class Product:
 
         return f"{self.name}, {self.price} руб. Остаток: {self.quantity} шт."
 
-    def __add__(self, other: 'Product') -> Any:
+    def __add__(self, other: "Product") -> Any:
         """Метод, позволяющий вычислить общую стоимость (цена*кол-во) нескольких товаров"""
 
         total_sum = (self.__price * self.quantity) + (other.__price * other.quantity)

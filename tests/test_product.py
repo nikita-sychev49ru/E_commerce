@@ -40,6 +40,7 @@ def test_product_price_setter(
     assert first_product.price == expected
     assert capture.out == out
 
+
 def test_product_str(first_product: Product, second_product: Product) -> None:
     """Тест для метода __str__ в классе Product"""
 

@@ -9,7 +9,6 @@ from src.category import Category
 from src.utils import ObjectsIterator, created_objects, read_data
 
 
-
 def test_read_data1(make_data: dict) -> None:
     """Тест для функции чтения данных из JSON - норма"""
 
