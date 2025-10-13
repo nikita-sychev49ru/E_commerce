@@ -38,3 +38,9 @@ class Product:
         """Метод, возвращающий содержание объекта Product в виде строки"""
 
         return f"{self.name}, {self.price} руб. Остаток: {self.quantity} шт."
+
+    def __add__(self, other: 'Product') -> Any:
+        """Метод, позволяющий вычислить общую стоимость (цена*кол-во) нескольких товаров"""
+
+        total_sum = (self.__price * self.quantity) + (other.__price * other.quantity)
+        return total_sum
