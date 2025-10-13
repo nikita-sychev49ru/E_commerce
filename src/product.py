@@ -45,8 +45,11 @@ class Product:
     def __add__(self, other: "Product") -> Any:
         """Метод, позволяющий вычислить общую стоимость (цена*кол-во) нескольких товаров"""
 
-        total_sum = (self.__price * self.quantity) + (other.__price * other.quantity)
-        return total_sum
+        if not isinstance(other, type(self)):
+            raise TypeError("Можно складывать только объекты одного класса")
+        else:
+            total_sum = (self.__price * self.quantity) + (other.__price * other.quantity)
+            return total_sum
 
     class Smartphone(Product):
         """Подкласс продуктов - смартфоны"""

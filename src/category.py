@@ -20,8 +20,11 @@ class Category:
     def add_product(self, new_product: Product) -> None:
         """Функция для добавления нового товара с использованием экземпляра Product"""
 
-        self.__products.append(new_product)
-        Category.product_count += 1
+        if not isinstance(new_product, Product):
+            raise TypeError("В категорию можно добавлять только продукты!")
+        else:
+            self.__products.append(new_product)
+            Category.product_count += 1
 
     @property
     def products(self) -> str:
