@@ -32,13 +32,10 @@ class Category:
             products_str += f"{product.name}, {product.price} руб. Остаток: {product.quantity} шт.\n"
         return products_str
 
+    def __str__(self) -> str:
+        """Метод возвращает содержимое объекта класса Category в виде строки"""
 
-# if __name__ == "__main__":
-#
-#     category1 = Category("Мебель", "Мебель для кухни, рабочих офисов", [
-#         Product("Стул","Мебель для кухни",3500,3),
-#         Product("Стол","Мебель для кухни",7000,5)
-#     ])
-#
-#     print(category1.products)
-#     print(category1.products[0].name)
+        total_quantity = 0
+        for product in self.__products:
+            total_quantity += product.quantity
+        return f"{self.name}, количество продуктов: {total_quantity} шт."
