@@ -1,6 +1,6 @@
 import pytest
 
-from src.product import Product
+from src.product import LawnGrass, Product, Smartphone
 
 
 def test_product_init(first_product: Product) -> None:
@@ -48,8 +48,43 @@ def test_product_str(first_product: Product, second_product: Product) -> None:
     assert str(second_product) == "Стол, 4000 руб. Остаток: 2 шт."
 
 
-def test_product_add(first_product: Product, second_product: Product) -> None:
+def test_product_add1(first_product: Product, second_product: Product) -> None:
     """Тест для метода __add__ в классе Product"""
 
     result = first_product + second_product
     assert result == 18500
+
+
+def test_smartphone_init(first_smartphone: Smartphone) -> None:
+    """тест инициализатора для класса Smartphone"""
+
+    assert isinstance(first_smartphone, Smartphone)
+    assert first_smartphone.name == "Nokia"
+    assert first_smartphone.price == 99.99
+    assert first_smartphone.model == "3310"
+    assert issubclass(type(first_smartphone), Product)
+    assert str(first_smartphone) == "Nokia, 99.99 руб. Остаток: 1 шт."
+
+
+def test_lawngrass_init(first_lawngrass: LawnGrass) -> None:
+    """тест инициализатора для класса LawnGrass"""
+
+    assert isinstance(first_lawngrass, LawnGrass)
+    assert first_lawngrass.name == "Газонная трава"
+    assert first_lawngrass.germination_period == "7 дней"
+    assert first_lawngrass.price == 500.0
+    assert issubclass(type(first_lawngrass), Product)
+    assert str(first_lawngrass) == "Газонная трава, 500.0 руб. Остаток: 20 шт."
+
+
+def test_product_add2(first_smartphone: Smartphone, second_smartphone: Smartphone) -> None:
+    """Тест для метода __add__ в подклассе Product - Smartphone"""
+
+    assert first_smartphone + second_smartphone == 1680099.99
+
+
+def test_product_add3(first_smartphone: Smartphone, first_lawngrass: LawnGrass) -> None:
+    """Тест для метода __add__ в подклассе Product - ошибка, данные разных типов"""
+
+    with pytest.raises(TypeError):
+        first_smartphone + first_lawngrass

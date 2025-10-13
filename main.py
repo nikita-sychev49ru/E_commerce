@@ -1,5 +1,5 @@
 from src.category import Category
-from src.product import Product
+from src.product import LawnGrass, Product, Smartphone
 
 
 if __name__ == '__main__':
