@@ -28,3 +28,9 @@ def test_category_add_product(first_category: Category, new_product_data: dict) 
     first_category.add_product(new_product)
     assert "Стул, 3500 руб. Остаток: 3 шт." in first_category.products
     assert first_category.product_count == 3
+
+
+def test_category_str(first_category: Category) -> None:
+    """Тест для метода __str__ в классе Category"""
+
+    assert str(first_category) == "Мебель, количество продуктов: 8 шт."

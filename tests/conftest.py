@@ -6,9 +6,16 @@ from src.product import Product
 
 @pytest.fixture
 def first_product() -> Product:
-    """Фикстура для инициализации объектов Product"""
+    """Фикстура для инициализации объектов Product №1"""
 
     return Product("Стул", "Мебель для кухни", 3500, 3)
+
+
+@pytest.fixture
+def second_product() -> Product:
+    """Фикстура для инициализации объекта класса Product №2"""
+
+    return Product("Стол", "Мебель для офиса", 4000, 2)
 
 
 @pytest.fixture

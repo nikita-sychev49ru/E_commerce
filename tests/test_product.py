@@ -39,3 +39,16 @@ def test_product_price_setter(
     capture = capsys.readouterr()
     assert first_product.price == expected
     assert capture.out == out
+
+def test_product_str(first_product: Product, second_product: Product) -> None:
+    """Тест для метода __str__ в классе Product"""
+
+    assert str(first_product) == "Стул, 3500 руб. Остаток: 3 шт."
+    assert str(second_product) == "Стол, 4000 руб. Остаток: 2 шт."
+
+
+def test_product_add(first_product: Product, second_product: Product) -> None:
+    """Тест для метода __add__ в классе Product"""
+
+    result = first_product + second_product
+    assert result == 18500

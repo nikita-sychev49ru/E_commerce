@@ -1,3 +1,5 @@
+from typing import Any
+
 class Product:
     """Класс для создания товаров"""
 
