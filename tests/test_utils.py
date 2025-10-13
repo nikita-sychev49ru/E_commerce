@@ -6,7 +6,8 @@ from unittest.mock import mock_open, patch
 import pytest
 
 from src.category import Category
-from src.utils import created_objects, read_data
+from src.utils import ObjectsIterator, created_objects, read_data
+
 
 
 def test_read_data1(make_data: dict) -> None:
@@ -68,3 +69,21 @@ def test_created_objects3(make_data: dict, make_data2: dict) -> None:
     assert isinstance(result, list)
     assert len(result) == 2
     assert isinstance(result[0], Category)
+
+
+def test_objects_iterator1(first_category: Category) -> None:
+    """Тест для класса ObjectsIterator - норма"""
+
+    result = ObjectsIterator(first_category)
+    assert isinstance(result, ObjectsIterator)
+    assert next(result) == "Стул, 3500 руб. Остаток: 3 шт."
+    assert next(result) == "Стол, 7000 руб. Остаток: 5 шт."
+
+
+def test_objects_iterator2(first_category: Category) -> None:
+    """Тест для класса ObjectsIterator - StopIteration"""
+
+    with pytest.raises(StopIteration):
+        result = ObjectsIterator(first_category)
+        for _ in range(4):
+            next(result)
