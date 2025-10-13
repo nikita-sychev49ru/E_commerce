@@ -27,3 +27,34 @@ def created_objects(data: list) -> list:
         category["products"] = products
         categories.append(Category(**category))
     return categories
+
+
+class ObjectsIterator:
+    """Вспомогательный класс, позволяющий перебирать объекты других классов"""
+
+    def __init__(self, category: Category) -> None:
+        """метод инициализации итератора"""
+        self.category = category
+        self.index = 0
+
+    def __iter__(self) -> "ObjectsIterator":
+        """Создание итератора"""
+
+        return self
+
+    def __next__(self) -> str:
+        """Метод перебора продуктов в выбранной категории, возвращает описание в формате str"""
+
+        iterator = list(self.category.products.split("\n"))
+        if self.index <= len(iterator) - 1:
+            product = iterator[self.index]
+            self.index += 1
+            return product
+        else:
+            raise StopIteration
+
+
+if __name__ == "__main__":  # pragma: no cover
+    iterator = ObjectsIterator(created_objects(read_data())[0])
+    for product in iterator:
+        print(product)
