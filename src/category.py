@@ -42,3 +42,13 @@ class Category:
         for product in self.__products:
             total_quantity += product.quantity
         return f"{self.name}, количество продуктов: {total_quantity} шт."
+
+    def middle_price(self) -> int | float:
+        """Подсчет средней цены товаров в категории"""
+
+        try:
+            total_price = sum([product.price for product in self.__products])
+            total_count = len(self.__products)
+            return round(total_price / total_count, 2)
+        except ZeroDivisionError:
+            return 0
