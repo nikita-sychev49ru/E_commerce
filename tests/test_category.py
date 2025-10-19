@@ -53,3 +53,14 @@ def test_category_add_product2(
         first_category.add_product(alien)
 
     assert first_category.product_count == 4
+
+def test_middle_price1(first_category: Category) -> None:
+    """Тест для подсчета средней цены товаров в категории - норма"""
+
+    assert first_category.middle_price() == 5250.0
+
+def test_middle_price2() -> None:
+    """Тест для подсчета средней цены товаров в категории - пустая категория"""
+
+    category_empty = Category("Пустая категория", "Категория без продуктов", [])
+    assert category_empty.middle_price() == 0

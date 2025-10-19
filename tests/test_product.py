@@ -31,7 +31,8 @@ def test_product_new_product(new_product_data: dict) -> None:
     ],
 )
 def test_product_price_setter(
-    first_product: Product, new_price: float | int, expected: float | int, out: str, capsys: pytest.CaptureFixture[str]
+        first_product: Product, new_price: float | int, expected: float | int, out: str,
+        capsys: pytest.CaptureFixture[str]
 ) -> None:
     """Тест для сеттера изменения значения атрибута __price"""
 
@@ -88,3 +89,26 @@ def test_product_add3(first_smartphone: Smartphone, first_lawngrass: LawnGrass) 
 
     with pytest.raises(TypeError):
         first_smartphone + first_lawngrass
+
+
+def test_product_zero_quantity(capsys: pytest.CaptureFixture[str]) -> None:
+    """Тест на определение нулевого количества товара"""
+
+    with pytest.raises(ValueError):
+        captured = capsys.readouterr()
+        Product("Polaris", "Лучшая цена", 5999.99, 0)
+        assert "Товар с нулевым количеством не может быть добавлен\n" in captured
+
+
+def test_smartphone_zero_quantity() -> None:
+    """Тест смартфона на определение нулевого количества"""
+
+    with pytest.raises(ValueError):
+        Smartphone("Iphone 15", "512", 210000.0, 0, 98.2, "15", 512, "Gray")
+
+
+def test_lawngrass_zero_quantity() -> None:
+    """Тест газонной травы на определение нулевого количества"""
+
+    with pytest.raises(ValueError):
+        LawnGrass("Газонная трава", "Для газона", 500.0, 0, "Россия", "7 дней", "Зеленый")
