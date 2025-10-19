@@ -1,19 +1,23 @@
 from typing import Any
 
+from src.base import BaseProduct
+from src.print_mixin import PrintMixin
 
-class Product:
-    """Класс для создания товаров"""
+
+class Product(BaseProduct, PrintMixin):
+    """Класс служит для представления товаров"""
 
     name: str
     description: str
-    price: float
+    __price: float
     quantity: int
 
-    def __init__(self, name: str, description: str, price: float, quantity: int):
+    def __init__(self, name: str, description: str, price: float, quantity: int) -> None:
         self.name = name
         self.description = description
         self.__price = price
         self.quantity = quantity
+        super().__init__()
 
     @classmethod
     def new_product(cls, product_data: dict) -> "Product":
