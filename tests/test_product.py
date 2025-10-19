@@ -31,8 +31,7 @@ def test_product_new_product(new_product_data: dict) -> None:
     ],
 )
 def test_product_price_setter(
-        first_product: Product, new_price: float | int, expected: float | int, out: str,
-        capsys: pytest.CaptureFixture[str]
+    first_product: Product, new_price: float | int, expected: float | int, out: str, capsys: pytest.CaptureFixture[str]
 ) -> None:
     """Тест для сеттера изменения значения атрибута __price"""
 
